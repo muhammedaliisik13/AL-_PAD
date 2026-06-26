@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedboard — Beat Yapma Atölyesi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="rack">
+
+  <!-- ÜST PANEL: logo + transport -->
+  <header class="top-panel">
+    <div class="brand">
+      <span class="brand-mark">●</span>
+      <h1>PEDBOARD<span class="brand-sub">beat atölyesi</span></h1>
+    </div>
+
+    <div class="transport">
+      <button id="playBtn" class="transport-btn" aria-label="Çalmaya başla">
+        <svg viewBox="0 0 24 24" width="18" height="18"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
+      </button>
+      <button id="stopBtn" class="transport-btn" aria-label="Durdur">
+        <svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></svg>
+      </button>
+      <div class="tempo-knob">
+        <label for="bpm">TEMPO</label>
+        <input type="range" id="bpm" min="60" max="180" value="100">
+        <span id="bpmValue">100 BPM</span>
+      </div>
+      <button id="recordMixBtn" class="transport-btn record-btn" aria-label="Şarkıyı kaydet">
+        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>
+        <span>Şarkıyı İndir</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+
+    <!-- SOL PANEL: ses kütüphanesi -->
+    <section class="panel sound-bank" aria-label="Ses kütüphanesi">
+      <h2 class="panel-title">Ses Kütüphanesi</h2>
+      <div id="instrumentGroups" class="instrument-groups"></div>
+
+      <div class="bank-group">
+        <h3>Kendi Seslerin</h3>
+        <div id="customList" class="sound-list">
+          <p class="empty-hint">Henüz kayıt yok</p>
+        </div>
+      </div>
+
+      <button id="recordSoundBtn" class="mic-btn">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+        <span id="recordSoundLabel">Yeni Ses Kaydet</span>
+      </button>
+      <p class="hint-text">Bir butona ses atamak için: önce burada kayıt yap, sonra sağdaki kareye sürükleyip bırak.</p>
+    </section>
+
+    <!-- ORTA PANEL: launchpad ızgara -->
+    <section class="panel launchpad-panel" aria-label="Launchpad">
+      <div class="panel-header-row">
+        <h2 class="panel-title">Launchpad</h2>
+        <div class="mode-switch">
+          <button id="modePerform" class="mode-btn active">Performans</button>
+          <button id="modeSequence" class="mode-btn">Sequencer</button>
+        </div>
+      </div>
+
+      <div id="launchGrid" class="launch-grid"></div>
+
+      <p class="hint-text grid-hint">Performans modunda: bir kareye tıkla, ses çalsın. Sequencer modunda: aşağıdaki şeritte kareleri açıp kapatarak bir ritim deseni kur.</p>
+    </section>
+
+  </main>
+
+  <!-- ALT PANEL: sequencer, tam genişlik -->
+  <section class="panel sequencer-panel" aria-label="Sıra düzenleyici" id="seqPanel">
+    <div class="panel-header-row">
+      <h2 class="panel-title">Adım Dizisi <span class="panel-subtitle">(loop kurma alanı)</span></h2>
+      <div class="seq-presets">
+        <span class="seq-presets-label">Hazır ritim:</span>
+        <button class="preset-chip" data-preset="fourfloor">Four-on-floor</button>
+        <button class="preset-chip" data-preset="hiphop">Hip-Hop</button>
+        <button class="preset-chip" data-preset="trap">Trap</button>
+        <button id="seqClearBtn" class="preset-chip preset-chip-clear">Temizle</button>
+      </div>
+    </div>
+    <p class="hint-text">Her satır bir ses, her sütun bir adımdır. Bu deseni bir "loop" olarak şarkına eklemek için aşağıdaki butonu kullan.</p>
+    <div id="seqTracks" class="seq-tracks"></div>
+    <div class="seq-action-row">
+      <button id="previewLoopBtn" class="preview-loop-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+        Loop'u Önizle
+      </button>
+      <button id="addLoopBtn" class="add-loop-btn">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 4v16m-8-8h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        Bu Loop'u Şarkıya Ekle
+      </button>
+    </div>
+  </section>
+
+  <!-- TIMELINE: Soundtrap tarzı şarkı düzenleyici -->
+  <section class="panel timeline-panel" aria-label="Zaman çizgisi" id="timelinePanel">
+    <div class="panel-header-row">
+      <h2 class="panel-title">Şarkı — Zaman Çizgisi</h2>
+      <div class="timeline-actions">
+        <button id="addTrackBtn" class="preset-chip">+ Yeni Track</button>
+        <button id="timelineClearBtn" class="preset-chip preset-chip-clear">Şarkıyı Temizle</button>
+      </div>
+    </div>
+    <p class="hint-text">Sol panelden bir sesi doğrudan zaman çizgisine sürükle, ya da yukarıdan bir loop ekle. Blokları sürükleyerek istediğin saniyeye taşıyabilirsin. Play tuşu artık tüm şarkıyı baştan çalar.</p>
+
+    <div class="timeline-wrap">
+      <div class="timeline-ruler" id="timelineRuler"></div>
+      <div class="timeline-tracks" id="timelineTracks"></div>
+      <div class="timeline-playhead" id="timelinePlayhead"></div>
+    </div>
+  </section>
+
+  <footer class="bottom-strip">
+    <span>Tarayıcında çalışır · indirme yok · kurulum yok</span>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
